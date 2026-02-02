@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SmartPhone Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+body{
+    background:#f4f6f8;
+    color:#333;
+}
+header{
+    background:#0d6efd;
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+nav a{
+    color:white;
+    margin:0 15px;
+    text-decoration:none;
+    font-weight:500;
+}
+.profile{
+    font-size:22px;
+}
+.hero{
+    background:white;
+    padding:50px 20px;
+    text-align:center;
+}
+.hero h1{
+    color:#0d6efd;
+    font-size:36px;
+}
+.hero p{
+    margin:10px 0 20px;
+    font-size:18px;
+}
+.hero button{
+    padding:12px 30px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+}
+.search-box{
+    text-align:center;
+    margin:30px;
+}
+.search-box input{
+    width:60%;
+    padding:12px;
+    border-radius:25px;
+    border:1px solid #aaa;
+    font-size:16px;
+}
+.products{
+    padding:40px;
+}
+.products h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#0d6efd;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+.card{
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:contain;
+}
+.card h3{
+    margin:10px 0;
+}
+.price{
+    color:#0d6efd;
+    font-weight:600;
+}
+.card button{
+    margin-top:10px;
+    padding:8px 20px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+footer{
+    background:#0d6efd;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+footer a{
+    color:white;
+    margin:0 10px;
+    font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>SmartPhone</h2>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#">Cart</a>
+    </nav>
+    <div class="profile">
+        <i class="fa-solid fa-user-circle"></i>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Buy Smartphones Online</h1>
+    <p>Browse latest smartphones & check prices easily</p>
+    <button onclick="scrollToProducts()">Shop Now</button>
+</section>
+
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search smartphone..." onkeyup="searchPhones()">
+</div>
+
+<section class="products" id="products">
+    <h2>Latest Smartphones</h2>
+    <div class="grid" id="phoneList"></div>
+</section>
+
+<footer>
+    <p>Contact: email@email.com | Phone: 9876543210</p>
+    <div>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+</footer>
+
+<script>
+const phones = [
+    {
+        name:"iPhone 14",
+        brand:"Apple",
+        price:"₹79,999",
+        img:"https://m.media-amazon.com/images/I/71ZDY57yTQL._SX679_.jpg",
+        link:"https://www.amazon.in/s?k=iPhone+14"
+    },
+    {
+        name:"Samsung Galaxy S24",
+        brand:"Samsung",
+        price:"₹89,999",
+        img:"https://m.media-amazon.com/images/I/61VfL-aiToL._SX679_.jpg",
+        link:"https://www.amazon.in/s?k=Samsung+Galaxy+S24"
+    },
+    {
+        name:"Google Pixel",
+        brand:"Google",
+        price:"₹59,999",
+        img:"https://m.media-amazon.com/images/I/71epkJCmJFL._SX679_.jpg",
+        link:"https://www.amazon.in/s?k=Google+Pixel"
+    }
+];
+
+function displayPhones(list){
+    const container = document.getElementById("phoneList");
+    container.innerHTML = "";
+
+    list.forEach(phone=>{
+        container.innerHTML += `
+        <div class="card">
+            <img src="${phone.img}" alt="${phone.name}">
+            <h3>${phone.name}</h3>
+            <p>${phone.brand}</p>
+            <p class="price">${phone.price}</p>
+            <button onclick="buyPhone('${phone.link}')">Buy Now</button>
+        </div>`;
+    });
+}
+
+function searchPhones(){
+    const text = document.getElementById("searchInput").value.toLowerCase();
+    const filtered = phones.filter(p =>
+        p.name.toLowerCase().includes(text) ||
+        p.brand.toLowerCase().includes(text)
+    );
+    displayPhones(filtered);
+}
+
+function buyPhone(link){
+    window.open(link, "_blank");   // Redirect to Amazon in new tab
+}
+
+function scrollToProducts(){
+    document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+displayPhones(phones);
+</script>
+
+</body>
+</html>
